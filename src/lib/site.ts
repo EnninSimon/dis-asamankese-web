@@ -1,3 +1,12 @@
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/academics", label: "Academics" },
+  { href: "/term-dates", label: "Term dates" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
 export const site = {
   name: "Deutsche International School",
   shortName: "DIS Asamankese",

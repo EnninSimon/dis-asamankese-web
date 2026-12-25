@@ -13,8 +13,19 @@ export default function Home() {
           </h1>
           <p className="mt-4 text-xl text-orange">{site.motto}</p>
           <p className="mt-5 max-w-xl text-base leading-7 text-navy/80">
-            A school in {site.town}, {site.region}. This site is the school’s public home. Admissions,
-            academics and term dates will be added next.
+            A school in {site.town}, {site.region}. This site is the school’s public home. Find{" "}
+            <Link href="/admissions" className="font-medium text-green underline">
+              Admissions
+            </Link>
+            ,{" "}
+            <Link href="/academics" className="font-medium text-green underline">
+              Academics
+            </Link>
+            , and{" "}
+            <Link href="/term-dates" className="font-medium text-green underline">
+              Term dates
+            </Link>{" "}
+            here. The office will confirm details that are not yet on those pages.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -22,6 +33,12 @@ export default function Home() {
               className="inline-flex h-11 items-center rounded-lg bg-navy px-5 text-sm font-medium text-cream hover:bg-navy/90"
             >
               About DIS
+            </Link>
+            <Link
+              href="/admissions"
+              className="inline-flex h-11 items-center rounded-lg border border-navy/20 bg-white px-5 text-sm font-medium text-navy hover:bg-navy/5"
+            >
+              Admissions
             </Link>
             <Link
               href="/contact"
@@ -48,6 +65,42 @@ export default function Home() {
           />
         </div>
       </div>
+
+      <ul className="mt-12 grid gap-4 sm:grid-cols-3">
+        <li>
+          <Link
+            href="/admissions"
+            className="block h-full rounded-2xl border border-navy/10 bg-white px-5 py-5 hover:bg-navy/5"
+          >
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-navy">Admissions</h2>
+            <p className="mt-2 text-sm leading-6 text-navy/80">
+              Ask the office how to join. Requirements will be published once they are confirmed.
+            </p>
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/academics"
+            className="block h-full rounded-2xl border border-navy/10 bg-white px-5 py-5 hover:bg-navy/5"
+          >
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-navy">Academics</h2>
+            <p className="mt-2 text-sm leading-6 text-navy/80">
+              Learning at DIS. Curriculum details will follow when the office confirms them.
+            </p>
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/term-dates"
+            className="block h-full rounded-2xl border border-navy/10 bg-white px-5 py-5 hover:bg-navy/5"
+          >
+            <h2 className="font-[family-name:var(--font-display)] text-xl text-navy">Term dates</h2>
+            <p className="mt-2 text-sm leading-6 text-navy/80">
+              The school calendar will appear here once the office confirms the dates.
+            </p>
+          </Link>
+        </li>
+      </ul>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { mapsHref, site, telHref, whatsappHref } from "@/lib/site";
+import { mapsHref, navLinks, site, telHref, whatsappHref } from "@/lib/site";
 
 export function Footer() {
   const whatsapp = whatsappHref();
@@ -17,21 +17,13 @@ export function Footer() {
         <div className="text-sm">
           <p className="font-semibold">Visit</p>
           <ul className="mt-2 space-y-1">
-            <li>
-              <Link href="/" className="hover:underline">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="hover:underline">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:underline">
-                Contact
-              </Link>
-            </li>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <a href={mapsHref()} className="hover:underline" target="_blank" rel="noreferrer">
                 Map
