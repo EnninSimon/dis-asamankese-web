@@ -1,11 +1,5 @@
 import Link from "next/link";
-import { site, whatsappHref } from "@/lib/site";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import { navLinks, site, whatsappHref } from "@/lib/site";
 
 export function Header() {
   const whatsapp = whatsappHref();
@@ -20,8 +14,8 @@ export function Header() {
             <span className="block text-xs text-green">{site.motto}</span>
           </span>
         </Link>
-        <nav className="flex flex-wrap items-center gap-1 text-sm">
-          {links.map((link) => (
+        <nav aria-label="Site" className="flex flex-wrap items-center gap-1 text-sm">
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
