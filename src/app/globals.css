@@ -7,12 +7,43 @@
   --color-gold: #b8870a;
   --color-cream: #fbf7ef;
   --color-whatsapp: #128c7e;
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  --font-sans: var(--font-noto-sans);
+  --font-display: var(--font-noto-display);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-cream);
   color: var(--color-navy);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 28%, white);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 60;
+  border-radius: 0.5rem;
+  background: var(--color-navy);
+  padding: 0.5rem 0.85rem;
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }

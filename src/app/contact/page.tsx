@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/page-intro";
 import { mapsHref, site, telHref, whatsappHref } from "@/lib/site";
+import { btnWhatsapp } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,66 +11,60 @@ export default function ContactPage() {
   const whatsapp = whatsappHref();
   const tel = telHref();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
-      <p className="text-sm font-semibold tracking-[0.2em] text-green uppercase">Contact</p>
-      <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-navy">Visit or write to us</h1>
-      <p className="mt-4 text-navy/80">
-        {site.name} is in {site.town}, {site.region}. Use WhatsApp for the fastest reply once the office
-        number is on this page.
-      </p>
+    <div>
+      <PageIntro eyebrow="Contact" title="Visit or write to us">
+        {site.name} is in {site.town}, {site.region}. WhatsApp is the fastest way to reach the office.
+      </PageIntro>
 
-      <dl className="mt-10 space-y-6 text-sm">
-        <div>
-          <dt className="font-semibold text-navy">Address</dt>
-          <dd className="mt-1 text-navy/80">
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:py-12">
+        <article className="rounded-2xl border border-navy/10 bg-white p-6">
+          <h2 className="text-sm font-bold tracking-[0.16em] text-green uppercase">Address</h2>
+          <p className="mt-3 text-base leading-7 text-navy/80">
             {site.name}
             <br />
             {site.town}, {site.region}
-          </dd>
-          <dd className="mt-2">
-            <a href={mapsHref()} className="font-medium text-green underline" target="_blank" rel="noreferrer">
-              Open in Google Maps
+          </p>
+          <a
+            href={mapsHref()}
+            className="mt-4 inline-block text-sm font-semibold text-green underline underline-offset-2"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open in Google Maps
+          </a>
+        </article>
+
+        <article className="rounded-2xl border border-navy/10 bg-white p-6">
+          <h2 className="text-sm font-bold tracking-[0.16em] text-green uppercase">Email</h2>
+          <a href={`mailto:${site.email}`} className="mt-3 inline-block text-base font-semibold text-green underline underline-offset-2">
+            {site.email}
+          </a>
+        </article>
+
+        <article className="rounded-2xl border border-navy/10 bg-white p-6">
+          <h2 className="text-sm font-bold tracking-[0.16em] text-green uppercase">Phone</h2>
+          {tel ? (
+            <a href={tel} className="mt-3 inline-block text-base font-semibold text-green underline underline-offset-2">
+              {site.phoneDisplay}
             </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-navy">Email</dt>
-          <dd className="mt-1">
-            <a href={`mailto:${site.email}`} className="text-green underline">
-              {site.email}
+          ) : (
+            <p className="mt-3 text-base text-navy/80">Office number will be published here.</p>
+          )}
+        </article>
+
+        <article className="rounded-2xl border border-navy/10 bg-white p-6">
+          <h2 className="text-sm font-bold tracking-[0.16em] text-green uppercase">WhatsApp</h2>
+          {whatsapp ? (
+            <a href={whatsapp} className={`${btnWhatsapp} mt-4`}>
+              Message on WhatsApp
             </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-navy">Phone</dt>
-          <dd className="mt-1 text-navy/80">
-            {tel ? (
-              <a href={tel} className="text-green underline">
-                {site.phoneDisplay}
-              </a>
-            ) : (
-              "Office number will be published here."
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-navy">WhatsApp</dt>
-          <dd className="mt-3">
-            {whatsapp ? (
-              <a
-                href={whatsapp}
-                className="inline-flex h-11 items-center rounded-lg bg-whatsapp px-5 text-sm font-medium text-white hover:bg-whatsapp/90"
-              >
-                Message on WhatsApp
-              </a>
-            ) : (
-              <p className="text-navy/80">
-                Send the school WhatsApp number and it will appear as a button here and in the header.
-              </p>
-            )}
-          </dd>
-        </div>
-      </dl>
+          ) : (
+            <p className="mt-3 text-base leading-7 text-navy/80">
+              Send the school WhatsApp number and it will appear as a button here and in the header.
+            </p>
+          )}
+        </article>
+      </div>
     </div>
   );
 }
