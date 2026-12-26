@@ -26,13 +26,27 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [onHero]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const solid = !onHero || scrolled || open;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-30 ${solid ? "bg-white/95 text-ink shadow-sm" : "text-white"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 ${solid ? "bg-white text-ink shadow-sm" : "text-white"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/branding/crest.png" alt="" className="h-12 w-12 object-contain" />
           </span>
@@ -46,7 +60,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-blue shadow-sm"
+          className="inline-flex h-12 w-14 items-center justify-center rounded-full border border-line bg-white text-blue shadow-md"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
@@ -60,31 +74,62 @@ export function Header() {
         </button>
       </div>
 
-      {open ? (
-        <div id="site-menu" className="mx-4 mb-4 rounded-3xl border border-line bg-white p-4 text-ink shadow-lg md:mx-8">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 text-base">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-2xl px-4 py-3 font-medium hover:bg-page"
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            {whatsapp ? (
-              <a
-                href={whatsapp}
-                className="mt-2 rounded-full bg-blue px-4 py-3 text-center font-medium text-white"
-                onClick={() => setOpen(false)}
-              >
-                WhatsApp
-              </a>
-            ) : null}
-          </nav>
+      <div
+        className={`fixed inset-0 z-40 bg-navy/40 transition-opacity duration-300 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div
+        id="site-menu"
+        className={`fixed top-0 right-0 z-50 flex h-full w-[min(22rem,88vw)] flex-col bg-white px-6 py-6 text-ink shadow-2xl transition-transform duration-300 ease-out ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-semibold tracking-wide text-ink uppercase">{site.shortName}</p>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-page text-blue"
+            onClick={() => setOpen(false)}
+          >
+            <span className="sr-only">Close menu</span>
+            <span aria-hidden="true" className="text-2xl leading-none">
+              ×
+            </span>
+          </button>
         </div>
-      ) : null}
+        <nav className="mt-8 flex flex-col gap-2 text-2xl">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-2xl px-3 py-3 font-semibold ${
+                pathname === link.href ? "bg-page text-blue" : "text-ink hover:bg-page"
+              }`}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p className="mt-6 text-sm leading-6 text-muted">
+          {site.town}, {site.region}
+        </p>
+        {whatsapp ? (
+          <a
+            href={whatsapp}
+            className="mt-auto inline-flex h-12 items-center justify-center rounded-full bg-blue px-4 font-medium text-white"
+            onClick={() => setOpen(false)}
+          >
+            WhatsApp
+          </a>
+        ) : null}
+      </div>
     </header>
   );
 }

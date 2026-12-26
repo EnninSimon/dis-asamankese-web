@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/reveal";
 import { mapsHref, site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,66 +9,82 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const whatsapp = whatsappHref();
   const tel = telHref();
-  return (
-    <div className="mx-auto max-w-3xl px-4 pt-28 pb-16">
-      <p className="text-sm font-semibold tracking-[0.2em] text-green uppercase">Contact</p>
-      <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-ink">Visit or write to us</h1>
-      <p className="mt-4 text-muted">
-        {site.name} is in {site.town}, {site.region}. Use WhatsApp for the fastest reply.
-      </p>
 
-      <dl className="mt-10 space-y-6 text-sm">
-        <div>
-          <dt className="font-semibold text-ink">Address</dt>
-          <dd className="mt-1 text-muted">
-            {site.name}
-            <br />
-            {site.town}, {site.region}
-          </dd>
-          <dd className="mt-2">
-            <a href={mapsHref()} className="font-medium text-blue underline" target="_blank" rel="noreferrer">
+  return (
+    <div className="bg-page">
+      <section className="relative flex min-h-[22rem] items-end overflow-hidden pt-28 text-white md:min-h-[26rem]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about/demo-01.jpg"
+          alt="Demo photograph, not the DIS campus"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-navy/60" />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 md:px-8">
+          <p className="text-sm font-semibold tracking-[0.18em] text-white/80 uppercase">Contact</p>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl md:text-6xl">Visit or write to us</h1>
+          <p className="mt-3 max-w-2xl text-lg text-white/90">
+            {site.name} is in {site.town}, {site.region}. Use WhatsApp for the fastest reply.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-16 md:grid-cols-2 md:px-8">
+        <Reveal>
+          <section className="h-full rounded-[1.75rem] bg-white px-6 py-6 shadow-sm">
+            <h2 className="text-sm font-semibold tracking-[0.16em] text-green uppercase">Address</h2>
+            <p className="mt-3 text-lg text-ink">
+              {site.name}
+              <br />
+              {site.town}, {site.region}
+            </p>
+            <a
+              href={mapsHref()}
+              className="mt-5 inline-flex h-11 items-center rounded-full bg-blue px-5 text-sm font-medium text-white"
+              target="_blank"
+              rel="noreferrer"
+            >
               Open in Google Maps
             </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-ink">Email</dt>
-          <dd className="mt-1">
-            <a href={`mailto:${site.email}`} className="text-blue underline">
+          </section>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <section className="h-full rounded-[1.75rem] bg-white px-6 py-6 shadow-sm">
+            <h2 className="text-sm font-semibold tracking-[0.16em] text-green uppercase">Email</h2>
+            <a href={`mailto:${site.email}`} className="mt-3 block text-lg text-blue underline">
               {site.email}
             </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-ink">Phone</dt>
-          <dd className="mt-1 text-muted">
+            <h2 className="mt-8 text-sm font-semibold tracking-[0.16em] text-green uppercase">Phone</h2>
             {tel ? (
-              <a href={tel} className="text-blue underline">
+              <a href={tel} className="mt-3 block text-lg text-blue underline">
                 {site.phoneDisplay}
               </a>
             ) : (
-              "Office number will be published here."
+              <p className="mt-3 text-muted">Office number will be published here.</p>
             )}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-ink">WhatsApp</dt>
-          <dd className="mt-3">
+          </section>
+        </Reveal>
+
+        <Reveal className="md:col-span-2" delay={120}>
+          <section className="rounded-[1.75rem] bg-navy px-6 py-8 text-white md:flex md:items-center md:justify-between">
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-3xl">Message the office</h2>
+              <p className="mt-2 text-white/80">WhatsApp is the fastest way to reach the school.</p>
+            </div>
             {whatsapp ? (
               <a
                 href={whatsapp}
-                className="inline-flex h-11 items-center rounded-full bg-blue px-5 text-sm font-medium text-white hover:bg-blue/90"
+                className="mt-5 inline-flex h-12 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white md:mt-0"
               >
                 Message on WhatsApp
               </a>
             ) : (
-              <p className="text-muted">
-                Send the school WhatsApp number and it will appear as a button here and in the header.
-              </p>
+              <p className="mt-4 text-white/80">The school WhatsApp number will appear here.</p>
             )}
-          </dd>
-        </div>
-      </dl>
+          </section>
+        </Reveal>
+      </div>
     </div>
   );
 }

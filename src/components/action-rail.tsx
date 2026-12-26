@@ -41,7 +41,7 @@ const railClass =
 export function ActionRail() {
   const whatsapp = whatsappHref();
   return (
-    <div className="fixed top-1/2 right-4 z-20 hidden -translate-y-1/2 flex-col gap-2 md:flex">
+    <div className="fixed top-1/2 right-4 z-20 hidden -translate-y-1/2 flex-col gap-2 xl:flex">
       <Link href="/about" className={railClass}>
         About
         <RailIcon kind="about" />
