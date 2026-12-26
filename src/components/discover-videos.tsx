@@ -30,6 +30,7 @@ export function DiscoverVideos() {
   const scroller = useRef<HTMLDivElement>(null);
   const previewRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const fullRef = useRef<HTMLVideoElement>(null);
+  const previewingRef = useRef<string | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -50,27 +51,45 @@ export function DiscoverVideos() {
     return () => window.removeEventListener("keydown", onKey);
   }, [activeId]);
 
-  function canPreview() {
-    return (
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
   function startPreview(id: string) {
-    if (activeId || !canPreview()) return;
+    if (activeId) return;
     const video = previewRefs.current[id];
     if (!video) return;
+    previewingRef.current = id;
     setPreviewId(id);
-    video.currentTime = 0;
-    void video.play().catch(() => undefined);
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Some browsers reject a seek before the clip metadata is ready.
+    }
+    void video.play().then(() => {
+      if (previewingRef.current === id) return;
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Ignore a seek that happens before the clip is ready.
+      }
+    }).catch(() => {
+      if (previewingRef.current !== id) return;
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    });
   }
 
   function stopPreview(id: string) {
+    if (previewingRef.current === id) previewingRef.current = null;
     const video = previewRefs.current[id];
     if (video) {
       video.pause();
-      video.currentTime = 0;
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Ignore a seek that happens before the clip is ready.
+      }
     }
     setPreviewId((current) => (current === id ? null : current));
   }
@@ -130,14 +149,20 @@ export function DiscoverVideos() {
                     muted
                     loop
                     playsInline
-                    preload="none"
+                    preload="metadata"
                     aria-hidden="true"
                   />
                   <button
                     type="button"
                     className="absolute inset-0 z-10"
-                    onMouseEnter={() => startPreview(clip.id)}
-                    onMouseLeave={() => stopPreview(clip.id)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "touch") return;
+                      startPreview(clip.id);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === "touch") return;
+                      stopPreview(clip.id);
+                    }}
                     onFocus={() => startPreview(clip.id)}
                     onBlur={() => stopPreview(clip.id)}
                     onClick={() => openClip(clip.id)}
