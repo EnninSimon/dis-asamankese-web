@@ -84,7 +84,7 @@ export function Header() {
 
       <div
         id="site-menu"
-        className={`fixed top-0 right-0 z-50 flex h-full w-[min(22rem,88vw)] flex-col bg-white px-6 py-6 text-ink shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 z-50 flex h-dvh w-[min(22rem,88vw)] flex-col bg-white px-6 py-6 text-ink shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
         aria-hidden={!open}
@@ -103,27 +103,46 @@ export function Header() {
             </span>
           </button>
         </div>
-        <nav className="mt-8 flex flex-col gap-2 text-2xl">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`rounded-2xl px-3 py-3 font-semibold ${
-                pathname === link.href ? "bg-page text-blue" : "text-ink hover:bg-page"
-              }`}
+        <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
+          <nav className="flex flex-col gap-2 text-2xl">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-2xl px-3 py-3 font-semibold ${
+                  pathname === link.href ? "bg-page text-blue" : "text-ink hover:bg-page"
+                }`}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-6 border-t border-line pt-4">
+            <p className="px-3 text-xs font-semibold tracking-[0.16em] text-green uppercase">Portals</p>
+            <a
+              href={site.staffPortal}
+              className="mt-2 block rounded-2xl px-3 py-3 text-lg font-semibold text-ink hover:bg-page"
               onClick={() => setOpen(false)}
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <p className="mt-6 text-sm leading-6 text-muted">
-          {site.town}, {site.region}
-        </p>
+              Staff portal
+            </a>
+            <a
+              href={site.parentPortal}
+              className="block rounded-2xl px-3 py-3 text-lg font-semibold text-ink hover:bg-page"
+              onClick={() => setOpen(false)}
+            >
+              Parent portal
+            </a>
+          </div>
+          <p className="mt-6 text-sm leading-6 text-muted">
+            {site.town}, {site.region}
+          </p>
+        </div>
         {whatsapp ? (
           <a
             href={whatsapp}
-            className="mt-auto inline-flex h-12 items-center justify-center rounded-full bg-blue px-4 font-medium text-white"
+            className="mt-4 inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-blue px-4 font-medium text-white"
             onClick={() => setOpen(false)}
           >
             WhatsApp
