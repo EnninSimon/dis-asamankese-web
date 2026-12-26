@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-cream font-sans text-navy">
+      <body className="flex min-h-full flex-col bg-page font-sans text-ink">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
