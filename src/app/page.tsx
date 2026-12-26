@@ -1,53 +1,164 @@
 import Link from "next/link";
-import { site, whatsappHref } from "@/lib/site";
+import { AboutTabs } from "@/components/about-tabs";
+import { ActionRail } from "@/components/action-rail";
+import { StageCards } from "@/components/stage-cards";
+import { campusDemoPhotos, mapsHref, site } from "@/lib/site";
+
+const stageCards = [
+  {
+    href: "/about",
+    title: "About DIS",
+    detail: site.motto,
+    body: "Who we are, where the school is, and a welcome from the Head of School.",
+    photo: campusDemoPhotos[4],
+  },
+  {
+    href: "/contact",
+    title: "Contact",
+    detail: `${site.town}, ${site.region}`,
+    body: "Write, call, or message the office. The map link opens the school location.",
+    photo: campusDemoPhotos[5],
+  },
+  {
+    href: "/about",
+    title: "Campus",
+    detail: "Demo photographs until DIS pictures arrive",
+    body: "These pictures are from the internet, not DIS. They stand in until campus photos arrive.",
+    photo: campusDemoPhotos[7],
+  },
+];
+
+const discover = [
+  { title: "Campus", photo: campusDemoPhotos[1] },
+  { title: "Classrooms", photo: campusDemoPhotos[4] },
+  { title: "Library", photo: campusDemoPhotos[2] },
+];
 
 export default function Home() {
-  const whatsapp = whatsappHref();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16">
-      <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="text-sm font-semibold tracking-[0.2em] text-green uppercase">{site.town}</p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-navy md:text-5xl">
-            {site.name}
+    <div className="bg-page">
+      <ActionRail />
+
+      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/about/demo-01.jpg"
+          alt="Demo photograph, not the DIS campus"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-navy/55" />
+
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-24 text-center">
+          <h1 className="max-w-4xl font-[family-name:var(--font-display)] text-5xl leading-tight md:text-7xl">
+            {site.motto}
           </h1>
-          <p className="mt-4 text-xl text-orange">{site.motto}</p>
-          <p className="mt-5 max-w-xl text-base leading-7 text-navy/80">
-            A school in {site.town}, {site.region}. This site is the school’s public home. Admissions,
-            academics and term dates will be added next.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        </div>
+
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pr-40">
+          <Link href="/contact" className="max-w-xs rounded-3xl bg-blue px-5 py-4 text-left text-white shadow-lg">
+            <p className="text-lg font-semibold">{site.town}</p>
+            <p className="mt-1 text-sm text-white/85">{site.region}</p>
+            <p className="mt-3 text-sm font-medium underline">Contact the office</p>
+          </Link>
+
+          <div className="flex flex-1 flex-wrap justify-center gap-3">
             <Link
               href="/about"
-              className="inline-flex h-11 items-center rounded-lg bg-navy px-5 text-sm font-medium text-cream hover:bg-navy/90"
+              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
             >
-              About DIS
+              About
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center rounded-lg border border-navy/20 bg-white px-5 text-sm font-medium text-navy hover:bg-navy/5"
+              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
             >
               Contact
             </Link>
-            {whatsapp ? (
-              <a
-                href={whatsapp}
-                className="inline-flex h-11 items-center rounded-lg bg-whatsapp px-5 text-sm font-medium text-white hover:bg-whatsapp/90"
-              >
-                WhatsApp
-              </a>
-            ) : null}
+            <a
+              href={mapsHref()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+            >
+              Visit
+            </a>
           </div>
         </div>
-        <div className="flex justify-center rounded-3xl border border-navy/10 bg-white p-10">
+
+        <a href="#know" className="relative z-10 pb-6 text-center text-xs font-semibold tracking-[0.22em] text-white uppercase">
+          Scroll to explore
+        </a>
+        <p className="relative z-10 pb-4 text-center text-xs text-white/70">Demo photograph, not the DIS campus.</p>
+      </section>
+
+      <section id="know" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-16 text-center md:px-8">
+        <p className="text-lg leading-8 text-ink md:text-xl">
+          {site.name} is a school in {site.town}, {site.region}. {site.motto}.
+        </p>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:pr-36">
+        <div className="overflow-hidden rounded-[2rem]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/branding/crest.png"
-            alt={`${site.name} crest`}
-            className="h-56 w-56 object-contain md:h-64 md:w-64"
-          />
+          <img src="/about/demo-05.jpg" alt="Demo photograph of a lecture room" className="h-[28rem] w-full object-cover" />
         </div>
-      </div>
+        <div>
+          <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+            <span className="h-px w-8 bg-green" />
+            About
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Get to know us</h2>
+          <AboutTabs />
+          <Link href="/about" className="mt-6 inline-flex text-sm font-medium text-blue hover:underline">
+            Read the About page
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8 md:pr-36">
+        <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+          <span className="h-px w-8 bg-green" />
+          Campus
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Photographs</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          These pictures are demo photographs from the internet, not DIS. They stand in until the school sends campus photos.
+        </p>
+        <div className="relative mt-6 overflow-hidden rounded-[2rem]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/about/demo-02.jpg" alt="Demo photograph of a campus building" className="h-72 w-full object-cover md:h-[26rem]" />
+          <Link
+            href="/about"
+            className="absolute bottom-6 left-1/2 inline-flex h-12 -translate-x-1/2 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white"
+          >
+            See the campus pictures
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8 md:pr-36">
+        <StageCards cards={stageCards} />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 md:pr-36">
+        <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+          <span className="h-px w-8 bg-green" />
+          Discover
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Around the school</h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {discover.map((item) => (
+            <li key={item.title} className="relative overflow-hidden rounded-[1.75rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.photo.src} alt={item.photo.alt} className="h-80 w-full object-cover" />
+              <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent px-5 py-5 text-lg font-semibold text-white">
+                {item.title}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-muted">Demo photographs, not the DIS campus.</p>
+      </section>
     </div>
   );
 }
