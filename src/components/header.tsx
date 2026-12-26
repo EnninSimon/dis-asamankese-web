@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site, whatsappHref } from "@/lib/site";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import { navLinks, site, whatsappHref } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -105,7 +99,7 @@ export function Header() {
         </div>
         <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
           <nav className="flex flex-col gap-2 text-2xl">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
