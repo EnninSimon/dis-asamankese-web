@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AboutTabs } from "@/components/about-tabs";
+import { DiscoverVideos } from "@/components/discover-videos";
 import { HeroPhoto } from "@/components/hero-photo";
 import { Reveal } from "@/components/reveal";
 import { StageCards } from "@/components/stage-cards";
@@ -27,12 +28,6 @@ const stageCards = [
     body: "These pictures are from the internet, not DIS. They stand in until campus photos arrive.",
     photo: campusDemoPhotos[7],
   },
-];
-
-const discover = [
-  { title: "Campus", photo: campusDemoPhotos[1] },
-  { title: "Classrooms", photo: campusDemoPhotos[4] },
-  { title: "Library", photo: campusDemoPhotos[2] },
 ];
 
 export default function Home() {
@@ -143,24 +138,12 @@ export default function Home() {
             <span className="h-px w-8 bg-green" />
             Discover
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Around the school</h2>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Life at school</h2>
         </Reveal>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
-          {discover.map((item, index) => (
-            <li key={item.title}>
-              <Reveal delay={index * 90}>
-                <div className="relative overflow-hidden rounded-[1.75rem]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.photo.src} alt={item.photo.alt} className="h-80 w-full object-cover" />
-                  <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent px-5 py-5 text-lg font-semibold text-white">
-                    {item.title}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-xs text-muted">Demo photographs, not the DIS campus.</p>
+        <DiscoverVideos />
+        <p className="mt-3 text-xs text-muted">
+          These short clips are demos from the internet, not DIS. They stand in until the school sends its own videos.
+        </p>
       </section>
     </div>
   );
