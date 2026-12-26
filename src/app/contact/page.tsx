@@ -67,6 +67,29 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal className="md:col-span-2" delay={120}>
+          <section className="rounded-[1.75rem] bg-white px-6 py-8 shadow-sm">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl text-blue">Portals</h2>
+            <p className="mt-2 max-w-2xl text-ink">
+              Staff sign in to the performance system. Parents sign in to see attendance, homework, reports, and fees.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={site.staffPortal}
+                className="inline-flex h-12 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white"
+              >
+                Staff portal
+              </a>
+              <a
+                href={site.parentPortal}
+                className="inline-flex h-12 items-center rounded-full border border-blue px-6 text-sm font-semibold text-blue"
+              >
+                Parent portal
+              </a>
+            </div>
+          </section>
+        </Reveal>
+
+        <Reveal className="md:col-span-2" delay={160}>
           <section className="rounded-[1.75rem] bg-navy px-6 py-8 text-white md:flex md:items-center md:justify-between">
             <div>
               <h2 className="font-[family-name:var(--font-display)] text-3xl">Message the office</h2>

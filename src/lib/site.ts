@@ -10,6 +10,8 @@ export const site = {
   whatsapp: "233244212481",
   email: "info@dis-asamankese.com",
   mapSearch: "Deutsche International School Asamankese",
+  staffPortal: "https://dis-staff-performance-system-with-s.vercel.app/",
+  parentPortal: "https://dis-staff-performance-system-with-s.vercel.app/parent/login",
 };
 
 export function telHref() {

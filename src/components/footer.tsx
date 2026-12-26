@@ -6,7 +6,7 @@ export function Footer() {
   const tel = telHref();
   return (
     <footer className="mt-auto bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-semibold">{site.name}</p>
           <p className="mt-1 text-sm text-sidebar-muted">{site.motto}</p>
@@ -35,6 +35,21 @@ export function Footer() {
             <li>
               <a href={mapsHref()} className="hover:text-white hover:underline" target="_blank" rel="noreferrer">
                 Map
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div className="text-sm">
+          <p className="font-semibold">Portals</p>
+          <ul className="mt-2 space-y-1 text-sidebar-muted">
+            <li>
+              <a href={site.staffPortal} className="hover:text-white hover:underline">
+                Staff portal
+              </a>
+            </li>
+            <li>
+              <a href={site.parentPortal} className="hover:text-white hover:underline">
+                Parent portal
               </a>
             </li>
           </ul>
