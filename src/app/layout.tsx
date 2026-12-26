@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-page font-sans text-ink">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-0">{children}</main>
         <Footer />
       </body>
     </html>

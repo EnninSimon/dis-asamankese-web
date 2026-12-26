@@ -9,12 +9,11 @@ export default function ContactPage() {
   const whatsapp = whatsappHref();
   const tel = telHref();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
+    <div className="mx-auto max-w-3xl px-4 pt-28 pb-16">
       <p className="text-sm font-semibold tracking-[0.2em] text-green uppercase">Contact</p>
       <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-ink">Visit or write to us</h1>
       <p className="mt-4 text-muted">
-        {site.name} is in {site.town}, {site.region}. Use WhatsApp for the fastest reply once the office
-        number is on this page.
+        {site.name} is in {site.town}, {site.region}. Use WhatsApp for the fastest reply.
       </p>
 
       <dl className="mt-10 space-y-6 text-sm">
