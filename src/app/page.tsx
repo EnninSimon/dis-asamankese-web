@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AboutTabs } from "@/components/about-tabs";
 import { ActionRail } from "@/components/action-rail";
+import { HeroPhoto } from "@/components/hero-photo";
+import { Reveal } from "@/components/reveal";
 import { StageCards } from "@/components/stage-cards";
 import { campusDemoPhotos, mapsHref, site } from "@/lib/site";
 
@@ -40,12 +42,7 @@ export default function Home() {
       <ActionRail />
 
       <section className="relative flex min-h-svh flex-col justify-end overflow-hidden text-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/about/demo-01.jpg"
-          alt="Demo photograph, not the DIS campus"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <HeroPhoto src="/about/demo-01.jpg" alt="Demo photograph, not the DIS campus" />
         <div className="absolute inset-0 bg-navy/55" />
 
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-24 text-center">
@@ -54,7 +51,7 @@ export default function Home() {
           </h1>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pr-40">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-6 md:flex-row md:items-end md:justify-between md:px-8 xl:pr-40">
           <Link href="/contact" className="max-w-xs rounded-3xl bg-blue px-5 py-4 text-left text-white shadow-lg">
             <p className="text-lg font-semibold">{site.town}</p>
             <p className="mt-1 text-sm text-white/85">{site.region}</p>
@@ -91,18 +88,25 @@ export default function Home() {
         <p className="relative z-10 pb-4 text-center text-xs text-white/70">Demo photograph, not the DIS campus.</p>
       </section>
 
-      <section id="know" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-16 text-center md:px-8">
-        <p className="text-lg leading-8 text-ink md:text-xl">
-          {site.name} is a school in {site.town}, {site.region}. {site.motto}.
-        </p>
+      <section id="know" className="mx-auto max-w-4xl scroll-mt-28 px-4 py-20 text-center md:px-8">
+        <Reveal>
+          <p className="text-sm font-semibold tracking-[0.18em] text-green uppercase">The school</p>
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">{site.name}</h2>
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-ink md:text-xl">
+            A school in {site.town}, {site.region}. We raise children who can learn well, live well, and lead
+            with character.
+          </p>
+        </Reveal>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 md:grid-cols-[0.85fr_1.15fr] md:px-8 md:pr-36">
-        <div className="overflow-hidden rounded-[2rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/about/demo-05.jpg" alt="Demo photograph of a lecture room" className="h-[28rem] w-full object-cover" />
-        </div>
-        <div>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 md:grid-cols-[0.85fr_1.15fr] md:px-8 xl:pr-36">
+        <Reveal from="left">
+          <div className="overflow-hidden rounded-[2rem]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/about/demo-05.jpg" alt="Demo photograph of a lecture room" className="h-[28rem] w-full object-cover" />
+          </div>
+        </Reveal>
+        <Reveal from="right" delay={80}>
           <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
             <span className="h-px w-8 bg-green" />
             About
@@ -112,48 +116,58 @@ export default function Home() {
           <Link href="/about" className="mt-6 inline-flex text-sm font-medium text-blue hover:underline">
             Read the About page
           </Link>
-        </div>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8 md:pr-36">
-        <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
-          <span className="h-px w-8 bg-green" />
-          Campus
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Photographs</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          These pictures are demo photographs from the internet, not DIS. They stand in until the school sends campus photos.
-        </p>
-        <div className="relative mt-6 overflow-hidden rounded-[2rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/about/demo-02.jpg" alt="Demo photograph of a campus building" className="h-72 w-full object-cover md:h-[26rem]" />
-          <Link
-            href="/about"
-            className="absolute bottom-6 left-1/2 inline-flex h-12 -translate-x-1/2 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white"
-          >
-            See the campus pictures
-          </Link>
-        </div>
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 xl:pr-36">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+            <span className="h-px w-8 bg-green" />
+            Campus
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Photographs</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            These pictures are demo photographs from the internet, not DIS. They stand in until the school sends campus photos.
+          </p>
+          <div className="relative mt-6 overflow-hidden rounded-[2rem]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/about/demo-02.jpg" alt="Demo photograph of a campus building" className="h-72 w-full object-cover md:h-[26rem]" />
+            <Link
+              href="/about"
+              className="absolute bottom-6 left-1/2 inline-flex h-12 -translate-x-1/2 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white"
+            >
+              See the campus pictures
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 md:px-8 md:pr-36">
-        <StageCards cards={stageCards} />
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 xl:pr-36">
+        <Reveal>
+          <StageCards cards={stageCards} />
+        </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 md:pr-36">
-        <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
-          <span className="h-px w-8 bg-green" />
-          Discover
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Around the school</h2>
+      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-8 xl:pr-36">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+            <span className="h-px w-8 bg-green" />
+            Discover
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Around the school</h2>
+        </Reveal>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
-          {discover.map((item) => (
-            <li key={item.title} className="relative overflow-hidden rounded-[1.75rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.photo.src} alt={item.photo.alt} className="h-80 w-full object-cover" />
-              <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent px-5 py-5 text-lg font-semibold text-white">
-                {item.title}
-              </p>
+          {discover.map((item, index) => (
+            <li key={item.title}>
+              <Reveal delay={index * 90}>
+                <div className="relative overflow-hidden rounded-[1.75rem]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.photo.src} alt={item.photo.alt} className="h-80 w-full object-cover" />
+                  <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent px-5 py-5 text-lg font-semibold text-white">
+                    {item.title}
+                  </p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ul>

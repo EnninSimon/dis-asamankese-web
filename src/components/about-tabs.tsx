@@ -34,8 +34,8 @@ export function AboutTabs() {
             type="button"
             role="tab"
             aria-selected={active === tab.id}
-            className={`rounded-md border px-4 py-2.5 text-xs font-semibold tracking-wide uppercase ${
-              active === tab.id ? "border-blue bg-blue text-white" : "border-blue/40 bg-white text-ink"
+            className={`rounded-full border px-4 py-2.5 text-xs font-semibold tracking-wide uppercase ${
+              active === tab.id ? "border-blue bg-blue text-white" : "border-blue/30 bg-white text-ink"
             }`}
             onClick={() => setActive(tab.id)}
           >
