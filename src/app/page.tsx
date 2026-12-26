@@ -51,6 +51,12 @@ export default function Home() {
             About
           </Link>
           <Link
+            href="/admissions"
+            className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+          >
+            Admissions
+          </Link>
+          <Link
             href="/contact"
             className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
           >
@@ -130,6 +136,48 @@ export default function Home() {
         <Reveal>
           <StageCards cards={stageCards} />
         </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
+            <span className="h-px w-8 bg-green" />
+            Families
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-blue md:text-5xl">Joining and learning</h2>
+        </Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          <li>
+            <Reveal>
+              <Link href="/admissions" className="block h-full rounded-[1.75rem] bg-white px-6 py-6 shadow-sm hover:shadow-md">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-blue">Admissions</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  Ask the office how to join. How to apply, year groups, and fees will be published once the office confirms them.
+                </p>
+              </Link>
+            </Reveal>
+          </li>
+          <li>
+            <Reveal delay={80}>
+              <Link href="/academics" className="block h-full rounded-[1.75rem] bg-white px-6 py-6 shadow-sm hover:shadow-md">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-blue">Academics</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  Learning at DIS. Subjects, year groups, and the timetable will follow when the office confirms them.
+                </p>
+              </Link>
+            </Reveal>
+          </li>
+          <li>
+            <Reveal delay={160}>
+              <Link href="/term-dates" className="block h-full rounded-[1.75rem] bg-white px-6 py-6 shadow-sm hover:shadow-md">
+                <h3 className="font-[family-name:var(--font-display)] text-2xl text-blue">Term dates</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  The school calendar will appear here once the office confirms the dates.
+                </p>
+              </Link>
+            </Reveal>
+          </li>
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-24 md:px-8">
