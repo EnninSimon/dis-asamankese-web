@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AboutTabs } from "@/components/about-tabs";
-import { ActionRail } from "@/components/action-rail";
 import { HeroPhoto } from "@/components/hero-photo";
 import { Reveal } from "@/components/reveal";
 import { StageCards } from "@/components/stage-cards";
@@ -39,8 +38,6 @@ const discover = [
 export default function Home() {
   return (
     <div className="bg-page">
-      <ActionRail />
-
       <section className="relative flex min-h-svh flex-col justify-end overflow-hidden text-white">
         <HeroPhoto src="/about/demo-01.jpg" alt="Demo photograph, not the DIS campus" />
         <div className="absolute inset-0 bg-navy/55" />
@@ -51,35 +48,27 @@ export default function Home() {
           </h1>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-6 md:flex-row md:items-end md:justify-between md:px-8 xl:pr-40">
-          <Link href="/contact" className="max-w-xs rounded-3xl bg-blue px-5 py-4 text-left text-white shadow-lg">
-            <p className="text-lg font-semibold">{site.town}</p>
-            <p className="mt-1 text-sm text-white/85">{site.region}</p>
-            <p className="mt-3 text-sm font-medium underline">Contact the office</p>
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-3 px-4 pb-6 md:px-8">
+          <Link
+            href="/about"
+            className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+          >
+            About
           </Link>
-
-          <div className="flex flex-1 flex-wrap justify-center gap-3">
-            <Link
-              href="/about"
-              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
-            >
-              Contact
-            </Link>
-            <a
-              href={mapsHref()}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
-            >
-              Visit
-            </a>
-          </div>
+          <Link
+            href="/contact"
+            className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+          >
+            Contact
+          </Link>
+          <a
+            href={mapsHref()}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-14 min-w-36 items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm"
+          >
+            Visit
+          </a>
         </div>
 
         <a href="#know" className="relative z-10 pb-6 text-center text-xs font-semibold tracking-[0.22em] text-white uppercase">
@@ -99,7 +88,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 md:grid-cols-[0.85fr_1.15fr] md:px-8 xl:pr-36">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 md:grid-cols-[0.85fr_1.15fr] md:px-8">
         <Reveal from="left">
           <div className="overflow-hidden rounded-[2rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -119,7 +108,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 xl:pr-36">
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8">
         <Reveal>
           <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
             <span className="h-px w-8 bg-green" />
@@ -142,13 +131,13 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8 xl:pr-36">
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8">
         <Reveal>
           <StageCards cards={stageCards} />
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-8 xl:pr-36">
+      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-8">
         <Reveal>
           <p className="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-green uppercase">
             <span className="h-px w-8 bg-green" />

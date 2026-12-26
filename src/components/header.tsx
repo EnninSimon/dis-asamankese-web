@@ -45,14 +45,14 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-40 ${solid ? "bg-white text-ink shadow-sm" : "text-white"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm">
+        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/branding/crest.png" alt="" className="h-12 w-12 object-contain" />
           </span>
-          <span className="leading-tight">
-            <span className={`block text-sm font-semibold tracking-wide uppercase ${solid ? "text-ink" : "text-white"}`}>
-              {site.shortName}
+          <span className="min-w-0 leading-tight">
+            <span className={`block text-sm font-semibold tracking-wide ${solid ? "text-ink" : "text-white"}`}>
+              {site.name}
             </span>
             <span className={`block text-xs ${solid ? "text-green" : "text-white/80"}`}>{site.motto}</span>
           </span>
@@ -91,7 +91,7 @@ export function Header() {
         inert={!open}
       >
         <div className="flex items-center justify-between">
-          <p className="text-sm font-semibold tracking-wide text-ink uppercase">{site.shortName}</p>
+          <p className="text-sm font-semibold tracking-wide text-ink">{site.name}</p>
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-page text-blue"
